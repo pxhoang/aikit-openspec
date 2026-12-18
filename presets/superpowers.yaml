@@ -60,8 +60,8 @@ operations:
     guidance:
       - Read matching rules linked from AGENTS.md (and pass them into
         subagents) before coding, testing, or committing.
-      - Keep unit and simulated tests independent of test.env; rely on
-        worktree-aware test.env lookup for real targets.
+      - Keep unit and simulated tests independent of .env.test; rely on
+        worktree-aware .env.test lookup for real targets.
       - Leave [Manual] hardware E2E checks in plan.md marked [~] for human run
         without blocking automated subagent tasks.
   archive:

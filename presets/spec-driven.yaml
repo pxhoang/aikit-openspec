@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Project rules start at AGENTS.md. Project brain lives in docs/system.md,
+  docs/memory.md, and active docs/decisions/ (when present).
+  Precedence: AGENTS.md > openspec/specs/ > docs/system.md & docs/decisions/ >
+  docs/memory.md.
+
+rules:
+  proposal:
+    - Read docs/system.md and docs/memory.md (if present); state the problem,
+      scope, affected paths, and capabilities clearly.
+    - "Set skip_specs: true in .openspec.yaml only when behavior does not change."
+  specs:
+    - Define testable MUST/SHALL requirements (<= 500 chars) with concrete
+      WHEN/THEN scenarios.
+    - Keep spec folders leaf-only with zero overlap against existing specs.
+  design:
+    - Link to specs; never copy requirements verbatim.
+    - Include a Constitution Check (Pass or Exception with reason) against
+      AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
+  tasks:
+    - Group tasks by spec ID or work area; include local checks inside each
+      group.
+    - "Under every task checkbox, add an explicit - **Verify:** sub-bullet with
+      concrete commands."
+
+operations:
+  archive:
+    guidance:
+      - Run openspec validate <change> --strict before archiving.
+      - Update affected docs (README.md, docs/system.md, docs/how-to/, and
+        docs/decisions/ Used by when present).
+      - Promote lasting cross-cycle lessons to docs/memory.md (<= 8,192 bytes,
+        zero secrets) and prune stale or resolved entries.

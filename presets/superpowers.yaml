@@ -1,0 +1,49 @@
+schema: superpowers-bridge
+
+context: |
+  In non-Claude runtimes (such as Antigravity), skill names written as
+  superpowers:<name> map directly to <name>.
+  Project rules start at AGENTS.md. Project brain lives in docs/system.md,
+  docs/memory.md, and active docs/decisions/ (when present).
+  Precedence: AGENTS.md > openspec/specs/ > docs/system.md & docs/decisions/ >
+  docs/memory.md.
+
+rules:
+  brainstorm:
+    - Read docs/system.md and docs/memory.md (if present) before exploring
+      options.
+  proposal:
+    - Read docs/system.md and docs/memory.md (if present); state the problem,
+      scope, affected paths, and capabilities clearly.
+    - "Set skip_specs: true in .openspec.yaml only when behavior does not change."
+  specs:
+    - Define testable MUST/SHALL requirements (<= 500 chars) with concrete
+      WHEN/THEN scenarios.
+    - Keep spec folders leaf-only with zero overlap against existing specs.
+  design:
+    - Link to specs; never copy requirements verbatim.
+    - Include a Constitution Check (Pass or Exception with reason) against
+      AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
+  tasks:
+    - Group tasks by spec ID or work area; include local tests and checks
+      inside each group.
+    - "Under every task checkbox, add - **Tests:** (or N/A for pure
+      scaffolding) and - **Verify:** sub-bullets."
+  verify:
+    - Block PASS if an unapproved conflict exists with AGENTS.md,
+      docs/system.md, or active docs/decisions/.
+  retrospective:
+    - "Override template destinations: promote feedback lessons to repo-tracked
+      docs/memory.md (<= 8,192 bytes, zero secrets), record global bets in
+      docs/system.md (or docs/decisions/), and flag hard-rule candidates for
+      project rule governance; never write to home-directory memory or managed
+      bridge files."
+
+operations:
+  archive:
+    guidance:
+      - Run openspec validate <change> --strict before archiving.
+      - Update affected docs (README.md, docs/system.md, docs/how-to/, and
+        docs/decisions/ Used by when present).
+      - Graduate checked retrospective lessons into docs/memory.md and prune
+        stale or resolved entries.

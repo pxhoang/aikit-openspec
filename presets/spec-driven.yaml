@@ -26,6 +26,11 @@ rules:
       concrete commands."
 
 operations:
+  apply:
+    guidance:
+      - Read matching rules linked from AGENTS.md before coding, testing, or
+        committing.
+      - "Run each task's - **Verify:** command before checking off - [x]."
   archive:
     guidance:
       - Run openspec validate <change> --strict before archiving.

@@ -2,7 +2,11 @@ schema: superpowers-bridge
 
 context: |
   In non-Claude runtimes (such as Antigravity), skill names written as
-  superpowers:<name> map directly to <name>.
+  superpowers:<name> map directly to <name>. If the Skill tool or
+  openspec-verify-change is absent, read the mapped skill directly or run the
+  7 verify checks manually. Write all change artifacts in Simple English with
+  LF line endings (overriding zh-TW template prose). On non-main branches,
+  confirm the base branch with the user before git rev-list.
   Project rules start at AGENTS.md. Project brain lives in docs/system.md,
   docs/memory.md, and active docs/decisions/ (when present).
   Precedence: AGENTS.md > openspec/specs/ > docs/system.md & docs/decisions/ >
@@ -15,24 +19,36 @@ rules:
   proposal:
     - Read docs/system.md and docs/memory.md (if present); state the problem,
       scope, affected paths, and capabilities clearly.
-    - "Set skip_specs: true in .openspec.yaml only when behavior does not change."
+    - "Use direct PRs for trivial no-contract fixes, typos, or doc tweaks; set
+      skip_specs: true in .openspec.yaml only for larger tracked changes where
+      behavior does not change."
   specs:
     - Define testable MUST/SHALL requirements (<= 500 chars) with concrete
       WHEN/THEN scenarios.
     - Keep spec folders leaf-only with zero overlap against existing specs.
   design:
-    - Link to specs; never copy requirements verbatim.
+    - Link to specs (when present) or brainstorm decisions; never copy
+      requirements verbatim.
     - Include a Constitution Check (Pass or Exception with reason) against
       AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
   tasks:
-    - Group tasks by spec ID or work area; include local tests and checks
-      inside each group.
-    - "Under every task checkbox, add - **Tests:** (or N/A for pure
-      scaffolding) and - **Verify:** sub-bullets."
+    - Keep tasks.md coarse and grouped by spec ID or work area; put TDD
+      micro-steps, test commands, and E2E verification details in plan.md.
+  plan:
+    - Include exact test commands, real-vs-simulated boundaries, and a final
+      E2E Verification section (or explicit N/A reason) when E2E applies; tag
+      physical hardware steps [Manual] and mark deferred human checks [~].
   verify:
+    - Run openspec validate --all --strict --json instead of non-strict
+      validation.
+    - Write verify.md in Simple English with LF line endings, keeping the exact
+      "- [x] ❌ FAIL" checkbox string on failure so retrospective PRECHECK
+      detects it.
     - Block PASS if an unapproved conflict exists with AGENTS.md,
       docs/system.md, or active docs/decisions/.
   retrospective:
+    - Write retrospective.md in Simple English with LF line endings and ask the
+      user to review and check approved promote candidates before archiving.
     - "Override template destinations: promote feedback lessons to repo-tracked
       docs/memory.md (<= 8,192 bytes, zero secrets), record global bets in
       docs/system.md (or docs/decisions/), and flag hard-rule candidates for
@@ -40,10 +56,20 @@ rules:
       bridge files."
 
 operations:
+  apply:
+    guidance:
+      - Read matching rules linked from AGENTS.md (and pass them into
+        subagents) before coding, testing, or committing.
+      - Keep unit and simulated tests independent of test.env; rely on
+        worktree-aware test.env lookup for real targets.
+      - Leave [Manual] hardware E2E checks in plan.md marked [~] for human run
+        without blocking automated subagent tasks.
   archive:
     guidance:
       - Run openspec validate <change> --strict before archiving.
-      - Update affected docs (README.md, docs/system.md, docs/how-to/, and
-        docs/decisions/ Used by when present).
-      - Graduate checked retrospective lessons into docs/memory.md and prune
-        stale or resolved entries.
+      - Confirm the user reviewed and checked approved retrospective promote
+        candidates before graduating them into docs/memory.md and pruning stale
+        entries.
+      - Apply all doc and docs/memory.md updates (README.md, docs/system.md,
+        docs/how-to/, and docs/decisions/ Used by when present) before running
+        openspec archive.

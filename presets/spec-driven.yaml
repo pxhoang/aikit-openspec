@@ -22,6 +22,8 @@ rules:
   tasks:
     - Group tasks by spec ID or work area; include local checks inside each
       group.
+    - Include a final E2E Verification group (or explicit N/A with a reason)
+      with real-vs-simulated boundaries and teardown when E2E applies.
     - "Under every task checkbox, add an explicit - **Verify:** sub-bullet with
       concrete commands."
 

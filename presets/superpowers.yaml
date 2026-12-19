@@ -32,12 +32,15 @@ rules:
     - Include a Constitution Check (Pass or Exception with reason) against
       AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
   tasks:
-    - Keep tasks.md coarse and grouped by spec ID or work area; put TDD
-      micro-steps, test commands, and E2E verification details in plan.md.
+    - Keep tasks.md coarse and grouped by spec ID or work area; include a
+      coarse final E2E Verification group (or explicit N/A with a reason) when
+      E2E applies, and put TDD micro-steps, exact commands, and per-scenario
+      E2E checks in plan.md.
   plan:
     - Include exact test commands, real-vs-simulated boundaries, and a final
-      E2E Verification section (or explicit N/A reason) when E2E applies; tag
-      physical hardware steps [Manual] and mark deferred human checks [~].
+      E2E Verification section expanding the coarse E2E task(s) (or explicit
+      N/A with a reason) when E2E applies; tag physical hardware steps [Manual]
+      and use plain - [ ] / - [x] checkboxes only.
   verify:
     - Run openspec validate --all --strict --json instead of non-strict
       validation.
@@ -62,8 +65,8 @@ operations:
         subagents) before coding, testing, or committing.
       - Keep unit and simulated tests independent of .env.test; rely on
         worktree-aware .env.test lookup for real targets.
-      - Leave [Manual] hardware E2E checks in plan.md marked [~] for human run
-        without blocking automated subagent tasks.
+      - Leave [Manual] hardware E2E items unchecked (- [ ]) in tasks.md and
+        plan.md for human run without blocking automated subagent tasks.
   archive:
     guidance:
       - Run openspec validate <change> --strict before archiving.

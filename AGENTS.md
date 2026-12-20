@@ -7,8 +7,11 @@
 
 ## Rules
 
-- `[MUST]` **Untouched upstream schema:** Keep `schemas/superpowers-bridge/`
-  unmodified from upstream `JiangWay/openspec-schemas` (tracking `VERSION`).
+- `[MUST]` **Untouched legacy upstream schema:** Keep
+  `schemas/superpowers-bridge/` unmodified from upstream
+  `JiangWay/openspec-schemas` (tracking `VERSION`).
+- `[MUST]` **Clean owned schemas:** Keep `schemas/aikit-superpowers/` in Simple
+  English with LF line endings and OpenSpec `2.4+` native rules.
 - `[MUST]` **Route rules through `AGENTS.md` only:** Never hardcode
   `.agents/rules/` or `~/.claude/` inside `presets/*.yaml`.
 - `[MUST]` **Quote YAML colon-space:** Wrap any `rules:` or `guidance:` item
@@ -20,6 +23,7 @@
 
 ## Verify
 
-- Run `markdownlint README.md AGENTS.md CLAUDE.md`.
-- Smoke-test both `superpowers` and `spec-driven` presets in a temporary
-  project using `openspec validate --all --strict`.
+- Run `markdownlint` on `README.md`, `AGENTS.md`, `CLAUDE.md`, and
+  `schemas/aikit-superpowers/templates`.
+- Smoke-test `aikit-superpowers`, `superpowers`, and `spec-driven` presets in a
+  temporary project using `openspec validate --all --strict`.

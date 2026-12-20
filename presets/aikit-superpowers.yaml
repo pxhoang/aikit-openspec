@@ -1,0 +1,69 @@
+schema: aikit-superpowers
+
+context: |
+  Project rules start at AGENTS.md. Project brain lives in docs/system.md,
+  docs/memory.md, and active docs/decisions/ (when present).
+  Precedence: AGENTS.md > openspec/specs/ > docs/system.md & docs/decisions/ >
+  docs/memory.md.
+  Write all change artifacts in Simple English with LF line endings.
+  On non-Claude runtimes (such as Antigravity), skill names written as
+  superpowers:<name> map directly to <name>.
+
+rules:
+  brainstorm:
+    - Read docs/system.md and docs/memory.md (if present) before exploring
+      options.
+  proposal:
+    - Read docs/system.md and docs/memory.md (if present); state the problem,
+      scope, affected paths, and capabilities clearly.
+    - "Use direct PRs for trivial no-contract fixes, typos, or doc tweaks; set
+      skip_specs: true in .openspec.yaml only for larger tracked changes where
+      behavior does not change."
+  specs:
+    - Define testable MUST/SHALL requirements (<= 500 chars) with concrete
+      WHEN/THEN scenarios.
+    - Keep spec folders leaf-only with zero overlap against existing specs.
+  design:
+    - Link to specs (when present) or brainstorm decisions; never copy
+      requirements verbatim.
+    - Include a Constitution Check (Pass or Exception with reason) against
+      AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
+  tasks:
+    - Keep tasks.md coarse and grouped by spec ID or work area; include a
+      coarse final E2E Verification group (or explicit N/A with a reason) when
+      E2E applies, and put archive-only doc updates as plain bullets under
+      Workflow follow-up.
+  plan:
+    - Include exact test commands, real-vs-simulated boundaries, and put E2E
+      verification inside a numbered Task heading so task-brief extracts it;
+      tag physical hardware steps [Manual] and use plain - [ ] / - [x]
+      checkboxes only.
+
+operations:
+  apply:
+    guidance:
+      - Read matching rules linked from AGENTS.md (and pass them into
+        subagents) before coding, testing, or committing.
+      - Default to working in place on a git branch (cut a branch from
+        main/master, stay on a clean non-main branch unless specified, stop on
+        unrelated dirty files, and use using-git-worktrees only when explicitly
+        asked).
+      - Default executor is executing-plans (use subagent-driven-development
+        when explicitly specified); record CHANGE_BASE before Task 1 and
+        path-scope review diffs if unrelated commits land on a shared branch.
+      - Keep unit and simulated tests independent of .env.test; rely on
+        worktree-aware .env.test lookup for real targets.
+      - Leave [Manual] hardware E2E items unchecked (- [ ]) in tasks.md and
+        plan.md for human run without blocking automated tasks.
+      - Stop after final code review and strict verification for manual user
+        review; never invoke finishing-a-development-branch before manual
+        approval and archive.
+  archive:
+    guidance:
+      - Run openspec validate <change> --strict before archiving.
+      - Apply Workflow follow-up doc updates (README.md, docs/system.md,
+        docs/how-to/, and docs/decisions/ Used by when present) before running
+        openspec archive.
+      - Review lasting cross-cycle lessons with the user and graduate approved
+        entries into docs/memory.md (<= 8,192 bytes, zero secrets) while
+        pruning stale entries.

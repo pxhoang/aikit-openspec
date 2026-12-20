@@ -26,17 +26,18 @@ artifacts:
 
       Choose the right path:
       - If design choices are already settled from earlier chat or explore
-        mode, capture the agreed problem, options, decisions, trade-offs, and
-        open unknowns directly into `brainstorm.md` without re-asking settled
-        questions.
+        mode, capture the conversation's raw decision log directly into
+        `brainstorm.md` without re-asking settled questions.
       - Otherwise, invoke `brainstorming` to explore context, ask focused
         questions, compare 2-3 approaches, and align on the chosen direction.
 
       IMPORTANT overrides for `brainstorming`:
       - NEVER write to `docs/superpowers/specs/`. Write directly to this
         change's `brainstorm.md`, and do NOT commit it during this step.
-      - Do NOT pre-fill `design.md` here (`design.md` reorganizes this log in a
-        later step).
+      - `brainstorm.md` is a raw capture — write the skill's or conversation's
+        output naturally without forcing a fixed template structure.
+      - Do NOT pre-fill `design.md` here (`design.md` reorganizes this raw log
+        into structured sections in a later step without overlapping).
       - **STOP after writing `brainstorm.md`.** Override `brainstorming`'s
         `<HARD-GATE>` that jumps to `writing-plans`. Return control to OpenSpec
         so `proposal`, `specs`, `design`, `tasks`, and `plan` run in order.

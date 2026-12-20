@@ -41,9 +41,9 @@
 - [ ] **Step 4: Run tests to verify they pass**
 - [ ] **Step 5: Commit**
 
-### Task 2: E2E Verification
+### Task 2: <!-- Verification Task -->
 
-<!-- Keep E2E scenarios inside a numbered Task heading for task-brief. -->
+<!-- Keep every executable task inside a numbered Task heading for task-brief. -->
 
-- [ ] **Step 1: Run simulated or automated E2E checks and confirm clean teardown**
+- [ ] **Step 1: Run verification or end-to-end checks and confirm clean teardown**
 - [ ] **Step 2: Commit (if tests were added)**

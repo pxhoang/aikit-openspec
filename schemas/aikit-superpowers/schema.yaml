@@ -2,9 +2,9 @@ name: aikit-superpowers
 version: 1
 description: >
   OpenSpec 2.4+ workflow paired with Superpowers skills.
-  Planning DAG: brainstorm -> proposal -> specs + design -> tasks -> plan.
-  Apply defaults to branch-in-place and executing-plans (with
-  subagent-driven-development when specified), finishes code, final code
+  Planning DAG: brainstorm -> proposal -> specs + design -> tasks -> plan
+  (design.md required). Apply defaults to branch-in-place and executing-plans
+  (with subagent-driven-development when specified), finishes code, final code
   review, and strict verify checks, then stops for human manual review before
   archive and optional branch finish.
 
@@ -41,7 +41,7 @@ artifacts:
         `<HARD-GATE>` that jumps to `writing-plans`. Return control to OpenSpec
         so `proposal`, `specs`, `design`, `tasks`, and `plan` run in order.
 
-      Write in Simple English with LF line endings.
+      Use LF line endings.
     requires: []
 
   - id: proposal
@@ -124,19 +124,16 @@ artifacts:
 
   - id: design
     generates: design.md
-    description: Structured technical design and trade-offs
+    description: Structured technical design and trade-offs (required)
     template: design.md
     instruction: |
       Create `design.md` explaining HOW to implement the change.
 
       Read `brainstorm.md` and `proposal.md` (plus `specs/` if already written).
-      Reorganize brainstorm decisions into clean sections rather than copying
-      raw chat notes or duplicating requirements verbatim:
+      Reorganize brainstorm decisions into structured sections rather than
+      copying raw notes or duplicating spec requirements verbatim:
       - **Context**: Current state and constraints (link to `proposal.md` and
         `specs/` instead of restating them).
-      - **Constitution Check**: Table (Pass or Exception with reason) against
-        `AGENTS.md`, `docs/system.md`, and active `docs/decisions/` (if
-        present).
       - **Goals / Non-Goals**: Design-level boundaries.
       - **Decisions**: Key technical choices, why each was chosen, and
         alternatives considered.
@@ -169,14 +166,12 @@ artifacts:
       - Keep tasks coarse (one logical deliverable per checkbox); TDD
         micro-steps, exact file snippets, and step-by-step commands belong in
         `plan.md`.
-      - Include a coarse final `E2E Verification` group (or explicit `N/A` with
-        a reason) when E2E applies. Tag physical-hardware manual checks
-        `[Manual]`.
-      - Put archive-only work (such as updating `README.md`, `docs/system.md`,
-        ADR `Used by`, `docs/memory.md`, or post-archive steps) as plain
-        bullets under `## Workflow follow-up` at the end of `tasks.md` — NOT as
-        `- [ ]` checkboxes — so all tracked tasks complete before manual review
-        and archive.
+      - If any manual verification steps require human action, tag them
+        `[Manual]` so automated tasks finish cleanly without blocking.
+      - Put archive-only work (such as post-archive docs or follow-up steps) as
+        plain bullets under `## Workflow follow-up` at the end of `tasks.md` —
+        NOT as `- [ ]` checkboxes — so all tracked tasks complete before manual
+        review and archive.
     requires:
       - specs
       - design
@@ -205,15 +200,15 @@ artifacts:
         `## Review Focus`. State in the header that the default executor is
         `executing-plans` (or `subagent-driven-development` when specified).
       - **Task headings (`scripts/task-brief` compatibility):** Every
-        implementable unit — including E2E verification — MUST live inside a
-        numbered `### Task N: <Name>` heading with `**Files:**`,
-        `**Interfaces:**`, exact commands, and commit steps. NEVER place E2E
-        scenarios in a trailing `## E2E Verification` section outside a
+        implementable unit — including verification or end-to-end test tasks —
+        MUST live inside a numbered `### Task N: <Name>` heading with
+        `**Files:**`, `**Interfaces:**`, exact commands, and commit steps.
+        NEVER place executable task steps in a trailing section outside a
         `### Task N:` block (or `scripts/task-brief` will omit them).
       - **Archive-only steps:** Do NOT create a `### Task N:` for archive-only
         `## Workflow follow-up` bullets from `tasks.md`.
-      - **Checkboxes:** Use plain `- [ ]` / `- [x]` checkboxes only; tag
-        physical-hardware manual checks `[Manual]`.
+      - **Checkboxes:** Use plain `- [ ]` / `- [x]` checkboxes only; preserve
+        any `[Manual]` tags from `tasks.md`.
       - **STOP after self-review:** Override `writing-plans`'s execution-mode
         handoff prompt. Do NOT ask which execution approach to run and do NOT
         start implementing. Respect OpenSpec's planning boundary and wait for
@@ -232,7 +227,7 @@ apply:
     Skill name mapping: on non-Claude runtimes (such as Antigravity), a skill
     written as `superpowers:<name>` maps directly to `<name>`.
 
-    0. **Pre-flight — skills, rules, and CLI tools:**
+    0. **Pre-flight — skills, project rules, and CLI tools:**
        - Select the executor:
          - Default: **`executing-plans`** (`superpowers:executing-plans`).
          - Explicit override: **`subagent-driven-development`**
@@ -244,8 +239,8 @@ apply:
          `using-git-worktrees` if the user explicitly asked for a worktree).
          If any required skill is missing, STOP and inform the user — never
          silently fall back.
-       - Read matching project rules linked from `AGENTS.md` (and pass them
-         into any subagents you dispatch).
+       - Read matching project rules (and pass them into any subagents you
+         dispatch).
        - Scan `plan.md` for required CLI tools and warn once up front if any
          tool is missing from `PATH`.
 
@@ -281,8 +276,8 @@ apply:
        - Follow TDD (`RED -> GREEN`), `systematic-debugging` on failures, and
          `verification-before-completion` on every task.
        - Tick matching coarse checkboxes in `tasks.md` (`- [ ]` -> `- [x]`) as
-         each task completes. Leave `[Manual]` hardware items unchecked without
-         blocking automated tasks.
+         each task completes. Leave `[Manual]` items unchecked without blocking
+         automated tasks.
        - Run the executor's final whole-branch code review (fresh reviewer on
          the most capable model) and its single TDD fix pass, then remove the
          plan's temporary `.superpowers/sdd/` workspace once clean.
@@ -299,8 +294,8 @@ apply:
          `specs/` is addressed.
        - Verify **Correctness**: map every requirement and `#### Scenario:` in
          `specs/` to implementation code and passing tests.
-       - Verify **Coherence**: confirm code aligns with `design.md` decisions,
-         `AGENTS.md` rules, and project patterns.
+       - Verify **Coherence**: confirm code aligns with `design.md` decisions
+         and project rules and patterns.
        - Confirm zero orphan files were written under `docs/superpowers/specs/`
          or `docs/superpowers/plans/`.
        - Run `openspec validate --all --strict` and confirm the project quality
@@ -318,6 +313,6 @@ apply:
        - If the user finds issues during review, fix and re-verify while this
          change stays open.
        - Only after the user approves: the user runs `/openspec-archive-change`
-         (applying `## Workflow follow-up` docs, reviewing lessons for
-         `docs/memory.md`, syncing specs, and archiving the change), and then
-         runs `finishing-a-development-branch` last if merging or opening a PR.
+         (applying `## Workflow follow-up` steps, syncing specs, and archiving
+         the change), and then runs `finishing-a-development-branch` last if
+         merging or opening a PR.

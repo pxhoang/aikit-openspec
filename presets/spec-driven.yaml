@@ -20,10 +20,9 @@ rules:
     - Include a Constitution Check (Pass or Exception with reason) against
       AGENTS.md, docs/system.md, and active docs/decisions/ (if present).
   tasks:
-    - Group tasks by spec ID or work area; include local checks inside each
-      group.
-    - Include a final E2E Verification group (or explicit N/A with a reason)
-      with real-vs-simulated boundaries and teardown when E2E applies.
+    - Read matching rules linked from AGENTS.md (architecture, testing, spec,
+      and target rules) before writing tasks.md, and group tasks by spec ID or
+      work area.
     - "Under every task checkbox, add an explicit - **Verify:** sub-bullet with
       concrete commands."
 
@@ -37,6 +36,7 @@ operations:
     guidance:
       - Run openspec validate <change> --strict before archiving.
       - Update affected docs (README.md, docs/system.md, docs/how-to/, and
-        docs/decisions/ Used by when present).
-      - Promote lasting cross-cycle lessons to docs/memory.md (<= 8,192 bytes,
-        zero secrets) and prune stale or resolved entries.
+        docs/decisions/ Used by when present) before running openspec archive.
+      - Review lasting cross-cycle lessons with the user and graduate approved
+        entries into docs/memory.md (<= 8,192 bytes, zero secrets) while
+        pruning stale entries.

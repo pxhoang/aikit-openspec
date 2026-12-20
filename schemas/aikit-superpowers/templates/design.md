@@ -4,14 +4,6 @@
 
 <!-- Current state and constraints. Link to proposal.md and specs/. -->
 
-## Constitution Check
-
-| Check | Status | Notes |
-| --- | --- | --- |
-| Project rules (`AGENTS.md`) | Pass | <!-- Notes or exception reason --> |
-| System & global choices (`docs/system.md`) | Pass | <!-- Notes --> |
-| Active ADRs (`docs/decisions/`) | Pass | <!-- Notes --> |
-
 ## Goals / Non-Goals
 
 **Goals:**

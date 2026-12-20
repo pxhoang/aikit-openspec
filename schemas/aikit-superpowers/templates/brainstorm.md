@@ -1,7 +1,7 @@
 # Brainstorm: <!-- Change Name -->
 
 <!--
-Capture the agreed exploration and decision log here (Simple English, LF).
+Capture the agreed exploration and decision log here (LF line endings).
 Keep this focused on the problem, approaches compared, chosen decisions,
 trade-offs, and open unknowns. design.md will reorganize these decisions into
 structured sections later. Never write brainstorm notes to
